@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Team-K サービス資料</title>
+<style>html,body{margin:0;padding:0;background:#0C1220}</style>
+</head>
+<body>
+<style>
+  :root{
+    --ink:#0C1220; --ink2:#0f1728; --panel:#111B2E; --panel2:#16233b;
+    --line:rgba(199,166,103,.22); --line-soft:rgba(154,166,188,.16);
+    --brass:#C7A667; --brass-bright:#E0C88E; --steel:#7E9BD0;
+    --text:#E9ECF4; --muted:#9AA6BC; --muted2:#6C7A96;
+    --serif:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Times New Roman",Georgia,serif;
+    --sans:"Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,"Helvetica Neue",Arial,system-ui,sans-serif;
+    --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0}
+  .doc{
+    background:
+      radial-gradient(1100px 560px at 84% -8%, rgba(126,155,208,.09), transparent 60%),
+      radial-gradient(820px 480px at 4% 3%, rgba(199,166,103,.07), transparent 55%),
+      var(--ink);
+    color:var(--text); font-family:var(--sans); font-size:15.5px; line-height:1.8; letter-spacing:.01em;
+    -webkit-font-smoothing:antialiased; -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  .doc ::selection{background:rgba(199,166,103,.28)}
+  .page{max-width:920px; margin:0 auto; padding:0 40px}
+  @media(max-width:600px){.page{padding:0 24px}}
+  .eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.32em; text-transform:uppercase; color:var(--brass); display:inline-flex; align-items:center; gap:12px}
+  .eyebrow::before{content:""; width:24px; height:1px; background:var(--brass); opacity:.7}
+  h1,h2,h3,h4{font-weight:600; text-wrap:balance}
+  .serif{font-family:var(--serif); font-weight:400}
+
+  /* running header */
+  .rhead{position:sticky; top:0; z-index:20; background:linear-gradient(var(--ink),rgba(12,18,32,.7)); backdrop-filter:blur(8px); border-bottom:1px solid var(--line-soft)}
+  .rhead-in{max-width:920px; margin:0 auto; padding:13px 40px; display:flex; align-items:center; justify-content:space-between}
+  .brand{display:flex; align-items:center; gap:11px}
+  .mark{width:28px; height:28px}
+  .brand b{font-family:var(--serif); font-size:14px; letter-spacing:.18em; font-weight:500}
+  .rhead small{font-family:var(--mono); font-size:10px; letter-spacing:.22em; color:var(--muted); text-transform:uppercase}
+
+  /* cover */
+  .cover{min-height:78vh; display:flex; flex-direction:column; justify-content:center; padding:80px 0 60px; border-bottom:1px solid var(--line-soft)}
+  .cover .rule{width:1px; height:60px; background:linear-gradient(var(--brass),transparent); margin-bottom:30px}
+  .cover h1{font-family:var(--serif); font-weight:400; font-size:clamp(32px,6vw,58px); line-height:1.3; letter-spacing:.02em; margin:18px 0 0}
+  .cover h1 em{font-style:normal; color:var(--brass-bright)}
+  .cover .sub{font-size:clamp(15px,2.2vw,18px); color:var(--muted); margin:26px 0 0; max-width:44ch; line-height:1.9}
+  .cover .doctype{margin-top:52px; display:flex; align-items:center; gap:16px; font-family:var(--mono); font-size:12px; letter-spacing:.14em; color:var(--muted2); text-transform:uppercase}
+  .cover .doctype span{height:1px; width:40px; background:var(--line)}
+
+  /* section */
+  .sec{padding:70px 0; border-bottom:1px solid var(--line-soft); page-break-inside:avoid}
+  .sec-num{font-family:var(--mono); font-size:12px; letter-spacing:.2em; color:var(--muted2)}
+  .sec-num b{color:var(--brass)}
+  .sec h2{font-family:var(--serif); font-weight:400; font-size:clamp(23px,3.6vw,33px); line-height:1.4; margin:14px 0 0}
+  .sec .lede{color:var(--muted); font-size:15.5px; line-height:1.95; margin:20px 0 0; max-width:60ch}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:38px}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:38px}
+  @media(max-width:680px){.grid2,.grid3{grid-template-columns:1fr}}
+  .card{border:1px solid var(--line-soft); border-radius:6px; padding:26px; background:linear-gradient(180deg,rgba(22,35,59,.4),transparent)}
+  .card .cn{font-family:var(--mono); font-size:10.5px; letter-spacing:.2em; color:var(--steel); text-transform:uppercase}
+  .card h3{font-size:18px; margin:12px 0 10px}
+  .card h4{font-size:16px; margin:12px 0 8px}
+  .card p{color:var(--muted); font-size:14px; margin:0; line-height:1.9}
+
+  .deflist{margin-top:34px; border-top:1px solid var(--line-soft)}
+  .defrow{display:grid; grid-template-columns:180px 1fr; gap:24px; padding:18px 4px; border-bottom:1px solid var(--line-soft)}
+  @media(max-width:600px){.defrow{grid-template-columns:1fr; gap:4px}}
+  .defrow .dk{font-family:var(--mono); font-size:11px; letter-spacing:.14em; color:var(--brass); text-transform:uppercase; padding-top:3px}
+  .defrow .dv{font-size:15px; color:var(--text)}
+  .defrow .dv small{color:var(--muted); font-size:13px}
+
+  .flowline{margin-top:38px; border-top:1px solid var(--line-soft)}
+  .frow{display:grid; grid-template-columns:56px 1fr auto; gap:22px; align-items:baseline; padding:24px 4px; border-bottom:1px solid var(--line-soft)}
+  .frow .fn{font-family:var(--serif); font-size:24px; color:var(--brass)}
+  .frow b{font-size:17px; display:block}
+  .frow span.d{color:var(--muted); font-size:14px; display:block; margin-top:6px; line-height:1.85; max-width:54ch}
+  .frow .fm{font-family:var(--mono); font-size:11px; letter-spacing:.12em; color:var(--muted2); white-space:nowrap; text-transform:uppercase}
+  @media(max-width:680px){.frow{grid-template-columns:40px 1fr}.frow .fm{grid-column:2}}
+
+  .checks{display:grid; grid-template-columns:1fr 1fr; gap:30px; margin-top:34px}
+  @media(max-width:680px){.checks{grid-template-columns:1fr}}
+  .checks h4{font-family:var(--mono); font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--brass); margin:0 0 14px}
+  .checks ul{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+  .checks li{font-size:14.5px; color:var(--muted); padding-left:22px; position:relative; line-height:1.7}
+  .checks li::before{content:"✓"; position:absolute; left:0; color:var(--brass); font-weight:700; font-size:12px}
+  .checks .excl li::before{content:"—"; color:var(--muted2)}
+
+  .plans{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:36px}
+  @media(max-width:680px){.plans{grid-template-columns:1fr}}
+  .plan{border:1px solid var(--line-soft); border-radius:6px; padding:24px; display:flex; flex-direction:column}
+  .plan.feat{border-color:var(--brass)}
+  .plan .tier{font-family:var(--mono); font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--brass)}
+  .plan h3{font-size:16px; margin:10px 0 4px}
+  .plan .price{font-family:var(--serif); font-size:24px; margin:4px 0; font-variant-numeric:tabular-nums}
+  .plan .price small{font-family:var(--sans); font-size:12px; color:var(--muted)}
+  .plan ul{list-style:none; margin:14px 0 0; padding:14px 0 0; border-top:1px solid var(--line-soft); display:grid; gap:8px}
+  .plan li{font-size:13px; color:var(--muted); padding-left:16px; position:relative; line-height:1.6}
+  .plan li::before{content:"—"; position:absolute; left:0; color:var(--brass)}
+  .roadmap{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; margin-top:16px; background:var(--line-soft); border:1px solid var(--line-soft); border-radius:6px; overflow:hidden}
+  @media(max-width:680px){.roadmap{grid-template-columns:1fr}}
+  .rm{background:var(--ink); padding:18px 20px}
+  .rm .rp{font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; color:var(--brass); text-transform:uppercase}
+  .rm b{display:block; font-size:14.5px; margin:8px 0 4px}
+  .rm span{font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums}
+
+  .offer-box{margin-top:40px; background:linear-gradient(135deg,var(--panel2),var(--panel)); border:1px solid var(--line); border-radius:8px; padding:32px}
+  .offer-box .ob-tag{display:inline-block; font-family:var(--mono); font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:#241a08; background:var(--brass); padding:5px 11px; border-radius:2px}
+  .offer-box h3{font-family:var(--serif); font-weight:400; font-size:23px; margin:16px 0 10px; color:#fff}
+  .offer-box p{color:var(--muted); font-size:14.5px; margin:0 0 18px; line-height:1.95; max-width:62ch}
+  .offer-box .obl{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  @media(max-width:600px){.offer-box .obl{grid-template-columns:1fr}}
+  .offer-box .obl li{font-size:13.5px; color:var(--muted); padding-left:20px; position:relative}
+  .offer-box .obl li::before{content:""; position:absolute; left:0; top:9px; width:7px; height:7px; border:1.5px solid var(--brass); border-radius:50%}
+  .offer-box .obl b{color:var(--brass-bright)}
+
+  /* closing / company */
+  .close{padding:80px 0; text-align:center}
+  .close h2{font-family:var(--serif); font-weight:400; font-size:clamp(26px,4.4vw,42px); line-height:1.35; margin:16px auto 0; max-width:22ch}
+  .close p{color:var(--muted); margin:20px auto 0; max-width:42ch; line-height:1.9}
+  .company{margin-top:50px; border:1px solid var(--line-soft); border-radius:8px; padding:30px; text-align:left; max-width:560px; margin-left:auto; margin-right:auto}
+  .company .defrow{border-bottom:1px solid var(--line-soft)}
+  .company .defrow:last-child{border-bottom:none}
+  .footer{border-top:1px solid var(--line-soft); padding:34px 0; text-align:center}
+  .footer .fb{font-family:var(--serif); letter-spacing:.16em; font-size:14px}
+  .footer small{display:block; color:var(--muted2); font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; margin-top:8px}
+
+  @media print{
+    .rhead{position:static}
+    .sec,.cover{page-break-inside:avoid}
+    .doc{font-size:11pt}
+  }
+</style>
+
+<div class="doc">
+  <div class="rhead"><div class="rhead-in">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="4" stroke="#C7A667" stroke-opacity=".55"/>
+        <path d="M14 11V29M14 20L26 11M14 20L26 29" stroke="#E0C88E" stroke-width="1.6" stroke-linecap="square"/>
+      </svg>
+      <b>TEAM-K</b>
+    </div>
+    <small>Service Deck · Product Marketing</small>
+  </div></div>
+
+  <!-- COVER -->
+  <section class="page cover">
+    <div class="rule"></div>
+    <p class="eyebrow">Product Marketing Partner</p>
+    <h1>事業の<em>“一人目マーケター”</em>を、<br>外部に持つ。</h1>
+    <p class="sub">PMF前のゼロイチ事業に、戦略設計から実働まで伴走する。提案だけで終わらせず、顧客の声を起点に「勝てるプロダクト」を一緒につくるチーム、それが Team-K です。</p>
+    <div class="doctype"><span></span> Service Deck ／ サービスのご案内</div>
+  </section>
+
+  <!-- 01 私たちについて -->
+  <section class="page sec">
+    <div class="sec-num"><b>01</b> — ABOUT</div>
+    <h2>Team-K について</h2>
+    <p class="lede">“顧客の声”を起点にした戦略設計と、AIを活用した高速な実行支援を強みとする、少数精鋭のプロダクトマーケティングチームです。立ち上げ期に手を動かす「実働部隊」として伴走します。</p>
+    <div class="deflist">
+      <div class="defrow"><div class="dk">事業内容</div><div class="dv">マーケティング支援（戦略設計・プロダクトマーケ・広告・SNS／LINE 等）</div></div>
+      <div class="defrow"><div class="dk">体制</div><div class="dv">ディレクター＋アシスタントの実働チーム／フリーランスネットワーク</div></div>
+      <div class="defrow"><div class="dk">強み</div><div class="dv">“顧客の声”を起点にした戦略設計 × AIを活用した高速な実行支援</div></div>
+      <div class="defrow"><div class="dk">スタンス</div><div class="dv">提案で終わらせず、商談同席・顧客の声の構造化・開発への示唆出しまで手を動かす</div></div>
+    </div>
+  </section>
+
+  <!-- 02 課題認識 -->
+  <section class="page sec">
+    <div class="sec-num"><b>02</b> — THE PROBLEM</div>
+    <h2>ゼロイチ事業は、<br>“最初のインパクトをどこに置くか”でつまずく。</h2>
+    <p class="lede">ここがずれると、その後の広告も開発もすべてずれる。多くの立ち上げ期の事業が、次のような詰まりを抱えています。</p>
+    <div class="grid2">
+      <div class="card"><div class="cn">Issue 01</div><h3>誰に・何を売るかが定まらない</h3><p>ターゲットと訴求の軸が曖昧なまま広告・開発が進み、コストだけが積み上がる。</p></div>
+      <div class="card"><div class="cn">Issue 02</div><h3>顧客の声が資産になっていない</h3><p>商談やアンケートに一次データは眠っているが、次の一手に繋がっていない。</p></div>
+      <div class="card"><div class="cn">Issue 03</div><h3>広告費だけが増えていく</h3><p>指名・競合検索に寄せた運用で単価が高騰。検索行動に至る前の需要を取りこぼす。</p></div>
+      <div class="card"><div class="cn">Issue 04</div><h3>戦略はあるが、動かす手がない</h3><p>方針は描けても、実働リソースが足りず、施策が前に進まない。</p></div>
+    </div>
+  </section>
+
+  <!-- 03 提供価値 -->
+  <section class="page sec">
+    <div class="sec-num"><b>03</b> — OUR ROLE</div>
+    <h2>“顧客の声”という一次データと、<br>AIによる高速実行を掛け合わせる。</h2>
+    <p class="lede">現場の声と市場感を握る私たちが、立ち上げの起点を担います。提供する価値は、大きく4つです。</p>
+    <div class="grid2">
+      <div class="card"><div class="cn">Value 01 · Voice-first</div><h3>顧客の声を起点に、勝ち筋を設計</h3><p>商談に同席し、生の課題・不満・刺さる言葉を回収。AIで構造化し「誰に・何を・どう伝えるか」を定義する。</p></div>
+      <div class="card"><div class="cn">Value 02 · Hands-on</div><h3>提案で終わらせず、手を動かす</h3><p>戦略の言語化から競合整理・ペルソナ設計・テストマーケの実装ディレクションまで一気通貫で。</p></div>
+      <div class="card"><div class="cn">Value 03 · AI-accelerated</div><h3>AIで、提案と判断を速くする</h3><p>提案書づくりや分析をAIで自動化。市場の声を握る人間が最終判断を握るから、施策がぶれない。</p></div>
+      <div class="card"><div class="cn">Value 04 · Enablement</div><h3>自走できるチームを残す</h3><p>ノウハウを共有し、社内で運用を回せる状態まで。外部に依存し続けない“卒業”を前提に伴走する。</p></div>
+    </div>
+  </section>
+
+  <!-- 04 支援全体像 -->
+  <section class="page sec">
+    <div class="sec-num"><b>04</b> — HOW IT WORKS</div>
+    <h2>立ち上げは、順番がすべて。</h2>
+    <p class="lede">「声を集める → 誰に何を売るか決める → 検証する → 計画を固める」。この順で進めるから、勘ではなくデータで意思決定できます。オニカナ様のような案件では、まず①〜②を最優先で1ヶ月に固め、③以降へ移行します。</p>
+    <div class="flowline">
+      <div class="frow"><div class="fn serif">01</div><div><b>顧客の声を集める</b><span class="d">商談同席・ヒアリングで生の課題を回収し、議事録をAIで構造化。ニーズ・不満・刺さるポイントを整理する。</span></div><div class="fm">Month 1</div></div>
+      <div class="frow"><div class="fn serif">02</div><div><b>誰に何を売るか決める</b><span class="d">競合調査とペルソナ設計で差別化の軸を定義。共通コピー（刺さる訴求）まで言語化する。</span></div><div class="fm">Month 1–2</div></div>
+      <div class="frow"><div class="fn serif">03</div><div><b>テストマーケで検証</b><span class="d">小さく広告を回し、転換率を測定。仮説の当たり外れを、コストを抑えて見極める。</span></div><div class="fm">Month 2–3</div></div>
+      <div class="frow"><div class="fn serif">04</div><div><b>事業計画を固める</b><span class="d">LTV・単価をもとに勝ち筋を計画化。広告・開発の実装ディレクションへ稼働を広げる。</span></div><div class="fm">Month 3–</div></div>
+    </div>
+  </section>
+
+  <!-- 05 初動フェーズの役割 -->
+  <section class="page sec">
+    <div class="sec-num"><b>05</b> — FIRST 30 DAYS</div>
+    <h2>最初の1ヶ月は、「顧客理解」に集中する。</h2>
+    <p class="lede">商談に同席し、声を一気に溜めて構造化します。ここで得た解像度が、その後の広告・LP・開発すべての精度を決めます。</p>
+    <div class="grid2">
+      <div class="card"><div class="cn">Role 01</div><h3>商談に同席</h3><p>ロイヤル層・未アクティブな顧客側のコミュニケーションに入り、生の声を回収する。</p></div>
+      <div class="card"><div class="cn">Role 02</div><h3>顧客の声を構造化</h3><p>議事録をAIでストックし、ニーズ・不満・刺さるポイントを整理する。</p></div>
+      <div class="card"><div class="cn">Role 03</div><h3>開発へ示唆出し</h3><p>「ここを改善すべき」をサービス・開発サイドへ連携（要件定義の素地づくり）。</p></div>
+      <div class="card"><div class="cn">Role 04</div><h3>競合整理・ペルソナ設計</h3><p>競合を整理し、誰に何が刺さるかを定義する。</p></div>
+    </div>
+  </section>
+
+  <!-- 06 体制 -->
+  <section class="page sec">
+    <div class="sec-num"><b>06</b> — THE TEAM</div>
+    <h2>戦略から実働までカバーする、少数精鋭。</h2>
+    <p class="lede">ディレクターとアシスタントの2名体制を基本に、業務の多くをAIで効率化。少ない稼働で、密度の高いアウトプットを出します。</p>
+    <div class="grid2">
+      <div class="card"><div class="cn">Director</div><h3>戦略設計・商談・総取りまとめ</h3><p>サービスのコンセプト／差別化設計、商談に入り論点を前に進める、月次の取りまとめと意思決定の支援。</p></div>
+      <div class="card"><div class="cn">Assistant</div><h3>実務・ヒアリング・ドキュメント</h3><p>商談同席と顧客の声の回収、議事録・ライティング等の実務、データ整理とレポートの下地づくり。</p></div>
+    </div>
+    <div class="deflist"><div class="defrow"><div class="dk">Network</div><div class="dv">必要に応じて、フリーランスネットワークから広告・制作・開発の専門人材を編成します。<br><small>状況に応じて最適な戦力で提案する体制です。</small></div></div></div>
+  </section>
+
+  <!-- 07 AI活用 -->
+  <section class="page sec">
+    <div class="sec-num"><b>07</b> — AI ADVANTAGE</div>
+    <h2>AIを活用した、差別化。</h2>
+    <p class="lede">“顧客の声”という一次データと、AIによる高速実行を掛け合わせます。</p>
+    <div class="grid3">
+      <div class="card"><div class="cn">01</div><h4>提案を“高速化”する</h4><p>AIで提案書づくりを自動化し、提案フェーズを一気に短縮。将来的に「提案をなくす」体験まで設計余地がある。</p></div>
+      <div class="card"><div class="cn">02</div><h4>判断基準が明確になる</h4><p>市場の声を握る私たちが目を通すことで、広告・クリエイティブ・システムの判断がぶれない。</p></div>
+      <div class="card"><div class="cn">03</div><h4>声がそのまま資産になる</h4><p>商談の議事録をAIでストックし、ニーズ・刺さる言葉を蓄積。改善とPRの両方に効く。</p></div>
+    </div>
+  </section>
+
+  <!-- 08 範囲 -->
+  <section class="page sec">
+    <div class="sec-num"><b>08</b> — SCOPE</div>
+    <h2>ご支援の範囲。</h2>
+    <p class="lede">示唆出しまでが基本範囲。実装・運用は内容に応じて都度お見積りし、必要な分だけ広げられます。</p>
+    <div class="checks">
+      <div><h4>ご契約に含むもの</h4><ul>
+        <li>商談への同席と顧客の声の回収</li>
+        <li>顧客の声・市場感の構造化（AI活用）</li>
+        <li>競合整理・ペルソナ設計</li>
+        <li>サービス改善の示唆出し（開発連携）</li>
+        <li>月次の戦略ディスカッション</li>
+      </ul></div>
+      <div><h4>別途お見積りとなるもの</h4><ul class="excl">
+        <li>広告運用の実行・運用代行</li>
+        <li>要件定義の実装ディレクション</li>
+        <li>クリエイティブ・LP等の制作</li>
+        <li>常時のチームディレクション</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- 09 料金 & ロードマップ -->
+  <section class="page sec">
+    <div class="sec-num"><b>09</b> — PRICING & ROADMAP</div>
+    <h2>稼働ベースを基本に、戦略の固定枠を組み合わせる。</h2>
+    <p class="lede">金額は稼働量の目安です。実際は稼働時間ベースで算出し、毎月のご相談で調整します（すべて税別）。</p>
+    <div class="plans">
+      <div class="plan"><div class="tier">Basic</div><h3>稼働ベース</h3><div class="price">¥6,000<small>〜7,000 / 時</small></div><ul><li>商談同席／顧客の声の回収・分析</li><li>月の稼働時間に応じて算出</li><li>最低保証あり（月◯時間〜）</li></ul></div>
+      <div class="plan feat"><div class="tier">Fixed · 推奨</div><h3>戦略ディスカッション枠</h3><div class="price">¥50,000<small> / 月</small></div><ul><li>競合分析・全体像の整理</li><li>差別化と改善方針の設計</li><li>月1回の定例ディスカッション</li></ul></div>
+      <div class="plan"><div class="tier">Option</div><h3>実装ディレクション</h3><div class="price">別途<small> 見積</small></div><ul><li>広告運用／要件定義の実装支援</li><li>クリエイティブ制作のディレクション</li><li>内容に応じて都度ご提案</li></ul></div>
+    </div>
+    <div class="roadmap">
+      <div class="rm"><div class="rp">Phase 1 · Month 1</div><b>顧客理解・データ収集</b><span>目安 20〜30万円</span></div>
+      <div class="rm"><div class="rp">Phase 2 · Month 2</div><b>戦略設計・差別化</b><span>目安 〜50万円</span></div>
+      <div class="rm"><div class="rp">Phase 3 · Month 3–</div><b>検証・実装ディレクション</b><span>目安 100万円〜</span></div>
+    </div>
+  </section>
+
+  <!-- 10 初回オファー -->
+  <section class="page sec">
+    <div class="sec-num"><b>10</b> — GETTING STARTED</div>
+    <h2>小さく始めて、成果で判断できる。</h2>
+    <p class="lede">いきなり大きな契約は必要ありません。まず1ヶ月の顧客理解から。フェーズに合わせて段階的に広げます。</p>
+    <div class="offer-box">
+      <span class="ob-tag">初回オファー</span>
+      <h3>まずは、初回相談は無償。</h3>
+      <p>御社の現状を伺い、「最初の1ヶ月で何をやるべきか」の初動プランをその場でご提示します。合わないと感じたら、そこで終了で構いません。立ち上げ期に、固定費の重い契約でリスクを増やす必要はないと考えています。</p>
+      <ul class="obl">
+        <li><b>初回相談 ¥0</b>／初動プランの提示まで</li>
+        <li><b>Month 1 から着手</b>／小さく顧客理解から</li>
+        <li><b>最低契約は1ヶ月単位</b>／成果を見て継続判断</li>
+        <li><b>30日前通知でいつでも終了</b>／縛りなし</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CLOSE / COMPANY -->
+  <section class="page close">
+    <p class="eyebrow" style="justify-content:center">Let's begin</p>
+    <h2>まずは、御社の“顧客の声”から。</h2>
+    <p>1ヶ月の初動で、勝てるプロダクトの輪郭を一緒に描きます。ご相談からお気軽にどうぞ。</p>
+    <div class="company">
+      <div class="defrow"><div class="dk">会社名</div><div class="dv">Team-K</div></div>
+      <div class="defrow"><div class="dk">代表</div><div class="dv">川端 大輝</div></div>
+      <div class="defrow"><div class="dk">事業内容</div><div class="dv">プロダクトマーケティング支援</div></div>
+      <div class="defrow"><div class="dk">所在地</div><div class="dv"><small>※ご契約時に正式記載</small></div></div>
+      <div class="defrow"><div class="dk">お問い合わせ</div><div class="dv">contact@team-k.jp</div></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="fb">TEAM-K</div>
+    <small>Product Marketing Partner — 戦略から実働まで伴走する、事業の一人目マーケター。</small>
+  </footer>
+</div>
+
+</body>
+</html>
